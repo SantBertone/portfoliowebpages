@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     // Modo claro u oscuro: el que eligió la persona, o el del sistema. Va antes del CSS para que no parpadee.
     (function () {
@@ -98,11 +98,11 @@
     <div class="hero-copy">
       <h1 id="titulo" class="hero-title" data-rise aria-label="Hacemos la web de tu negocio.">
         <span aria-hidden="true">Hacemos la web</span>
-        <span class="hero-accent" aria-hidden="true">de tu <span class="rotator" data-palabras="negocio.|consultorio.|cerrajería.|taller.|peluquería.|café.|comercio.">negocio.</span></span>
+        <span class="hero-accent" aria-hidden="true">de tu <span class="rotulo" id="rotulo">peluquería.</span></span>
       </h1>
       <p class="hero-sub" data-rise style="--i:1">Una página clara, rápida y pensada para el celular, con botones que te mandan los pedidos a WhatsApp. Escribimos los textos, elegimos las fotos y la publicamos. Vos solo aprobás.</p>
       <div class="hero-actions" data-rise style="--i:2">
-        <a class="btn" href="https://wa.me/5491135778063" data-wa="Hola, quiero el boceto gratis de la web para mi negocio. Mi rubro es: "><svg><use href="#i-wa"/></svg>Quiero mi boceto gratis</a>
+        <a class="btn" href="https://wa.me/5491135778063" data-wa="Hola, quiero el boceto gratis de la web para mi negocio. Mi rubro es: "><svg><use href="#i-wa"/></svg>Quiero mi boceto gratis<span class="btn-flecha" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
         <a class="btn btn-outline" href="#probala">Probala con tu nombre</a>
       </div>
       <p class="hero-promise" data-rise style="--i:3"><svg><use href="#i-check"/></svg>Primero ves el boceto de tu web. Pagás solo si te gusta.</p>
@@ -117,9 +117,9 @@
         <img src="img/agencia/barberia.webp" width="1400" height="2488" fetchpriority="high" alt="Barbero riéndose mientras le corta el pelo a un cliente en su barbería">
       </figure>
       <div class="phone hero-phone" aria-hidden="true">
-        <img src="img/agencia/demo-odontologia-movil.webp" width="780" height="1688" alt="">
+        <video id="video-demos" width="360" height="780" autoplay muted loop playsinline preload="metadata" poster="img/agencia/demos-celular.jpg"><source src="img/agencia/demos-celular.mp4" type="video/mp4"></video>
       </div>
-      <p class="bubble" aria-hidden="true"><svg><use href="#i-wa"/></svg><span class="bubble-text" data-mensajes="“Hola, los encontré en Google.”|“Hola, quiero pedir un turno.”|“Me quedé afuera, ¿pueden venir?”|“¿Tienen turno para un service?”|“Quiero turno para color el sábado.”|“¿Me guardan una mesa para 4?”|“¿Tienen stock? Paso hoy.”">“Hola, los encontré en Google.”</span></p>
+      <p class="bubble" aria-hidden="true"><svg><use href="#i-wa"/></svg><span class="bubble-text" id="globo">“Quiero turno para color el sábado.”</span></p>
     </div>
   </section>
 

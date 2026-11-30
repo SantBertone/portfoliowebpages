@@ -295,3 +295,26 @@ const conectarDispositivo = (grupo, alCambiar) => {
   // Si se salta por la página con el menú, lo que quedó arriba se muestra igual.
   addEventListener('scroll', () => items.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) mostrar(el); }), { passive: true });
 })();
+
+// ---------- Portada: la palabra del título y el globo cambian con la demo que pasa en el celular ----------
+(() => {
+  const v = document.getElementById('video-demos');
+  const r = document.getElementById('rotulo');
+  const g = document.getElementById('globo');
+  if (!v || !r) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  const tramos = [
+    ['peluquería.', '“Quiero turno para color el sábado.”'],
+    ['café.', '“¿Me guardan una mesa para 4?”'],
+    ['hamburguesería.', '“¿Me mandan dos dobles con papas?”'],
+  ];
+  const DUR = 76 / 24; // cada demo dura 76 cuadros a 24 fps
+  let actual = 0;
+  const poner = (i) => {
+    if (i === actual) return;
+    actual = i;
+    r.classList.add('is-out'); if (g) g.classList.add('is-out');
+    setTimeout(() => { r.textContent = tramos[i][0]; if (g) { g.textContent = tramos[i][1]; g.classList.remove('is-out'); } r.classList.remove('is-out'); }, 260);
+  };
+  v.addEventListener('timeupdate', () => poner(Math.min(tramos.length - 1, Math.floor(v.currentTime / DUR))));
+})();
